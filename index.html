@@ -81,7 +81,7 @@ let notes=[`Best month: <b>${esc(best(mo)[0])}</b>, ${f(best(mo)[1].c)} cleared.
 if(prev)notes.push(`Latest cycle (${esc(last[0])}): ${f(last[1].c)} cleared, ${last[1].c>=prev[1].c?"up":"down"} from ${f(prev[1].c)}. Market share ${sh(last[1])}, previously ${sh(prev[1])}.`);
 $("ins").innerHTML=`<div class="k">${card("Clickpower cleared",sn(t.c))+card("Market share",sh(t))+card("Buy bids",sn(t.b))+card("Sell bids",sn(t.s))+card("Average rate",rs(t.c?t.v/t.c:0))+card("Traded value","Rs. "+f(t.v/1e7)+" crore")}</div>
 <div class="card"><h2>Clickpower insights</h2>${notes.map(x=>"<p>"+x+"</p>").join("")}</div>
-<div class="card"><h2>Clickpower monthly cleared and market share</h2>${cols2(mo.map(([k,o])=>[k,o.c,o.c?o.v/o.c:0]),"#D0FF00")}<small>Columns: cleared volume. Orange line: average rate (Rs.).</small>${fold(table(head("Month"),mo.map(row)))}</div>
+<div class="card"><h2>Clickpower - Monthly Cleared Volume and Average Cleard Price (Rs.) </h2>${cols2(mo.map(([k,o])=>[k,o.c,o.c?o.v/o.c:0]),"#D0FF00")}<small>Columns: cleared volume. Orange line: average rate (Rs.).</small>${fold(table(head("Month"),mo.map(row)))}</div>
 <div class="card"><h2>Clickpower by exchange</h2>${table(head("Exchange"),ex.map(row))}</div>
 <div class="card"><h2>Clickpower by cycle</h2>${fold(table(head("Cycle"),cy.map(row)))}</div>`}
 function draw(){
